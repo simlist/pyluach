@@ -92,7 +92,7 @@ class BaseDate(abc.ABC):
         """
 
     def __hash__(self):
-        return hash(repr(self))
+        return hash(self.jd)
 
     def __add__(self, other):
         try:

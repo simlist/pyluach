@@ -125,6 +125,16 @@ class TestComparisons:
                 for comp in [gt, ge, eq]:
                     assert comp(today, tomorrow) is False
 
+    def test_equal_dates_as_keys(self):
+        """Dates for the same day are interchangeable as dictionary keys."""
+        greg = GregorianDate(2024, 2, 29)
+        heb = greg.to_heb()
+        julian = greg.to_jd()
+        assert greg == heb == julian
+        assert len({greg, heb, julian}) == 1
+        events = {greg: 'leap day'}
+        assert events[heb] == events[julian] == 'leap day'
+
     def test_eq(self, setup):
         """Test all comparers when the dates are equal."""
         for cal in setup['caltypes']:
